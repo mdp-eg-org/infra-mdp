@@ -15,7 +15,7 @@ configMapGenerator:
 images:
   - name: placeholder/mdp-website
     newName: harbor.poc.mdplabs.dev/mdp-website/website
-    newTag: dev-763d146c
+    newTag: dev-840a814f
 
 replicas:
   - name: mdp-website
