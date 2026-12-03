@@ -41,6 +41,20 @@ Required keys (each becomes an env var via `envFrom` on the secret):
 }
 ```
 
+Staging lock-down (required on every non-production environment, including dev):
+
+```json
+{
+  "STAGING_BASIC_AUTH_USER": "<user>",
+  "STAGING_BASIC_AUTH_PASSWORD": "<password>"
+}
+```
+
+Unless `SITE_ENV=production`, the app puts every route except `/healthz` and
+`/robots.txt` behind this Basic Auth login and refuses all requests (401) when the
+keys are missing. Leave `SITE_ENV` unset on dev so the lock stays on. Probes must
+target `/healthz`.
+
 Optional (contact-form email; unset = email disabled, submissions still persist):
 `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `CONTACT_NOTIFY_TO`.
 
