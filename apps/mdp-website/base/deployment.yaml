@@ -59,9 +59,12 @@ spec:
           volumeMounts:
             - name: media
               mountPath: /data/media
+          # /healthz is the only app route outside the staging Basic Auth
+          # (site/src/proxy.ts); probes carry no credentials, so probing `/`
+          # gets a 401 and the pod never becomes Ready.
           readinessProbe:
             httpGet:
-              path: /
+              path: /healthz
               port: 3000
             initialDelaySeconds: 15
             periodSeconds: 10
